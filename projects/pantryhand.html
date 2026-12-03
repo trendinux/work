@@ -992,6 +992,82 @@ footer{padding:48px 64px 64px;border-top:1px solid var(--line);display:flex;just
     </div>
   </div>
 
+  <div class="artifact-section" id="design-system">
+    <div class="eyebrow"><span class="num">DESIGN SYSTEM</span></div>
+    <h3>From the stylesheet to Figma to Claude Design</h3>
+    <p class="artifact-cap">I wrote the system down from the live stylesheet so it describes the product people use, not an older mockup. A script reads the site's colours and type, writes them out as Figma variables and six editable boards, and that same Figma token export was imported into Claude Design as a working system with live components.</p>
+
+    <ol class="ds-steps">
+      <li><h5>Read it from the code</h5><p>The eleven kitchen colours (oat, flour, ink, tomato, basil, saffron and the rest), the 18px root, the display serif and the radius, shadow and type sizes the components use most all come from the site's own CSS, counted rather than guessed.</p></li>
+      <li><h5>Name colours by job</h5><p>Seventeen role variables point at the primitives: surface, text, action, focus and the two match colours. Tomato is the one filled action; basil and tomato-deep mean only &ldquo;you have it&rdquo; and &ldquo;you need it&rdquo;.</p></li>
+      <li><h5>Export a Figma file kit</h5><p>W3C design-token files for Figma's variable import, six SVG boards that land as named, editable layers, the logo and crest, and 2x reference renders to check the import against.</p></li>
+      <li><h5>Import into Claude Design</h5><p>The same token files became a Claude Design system: 24 colour tokens, nine text styles, radii, spacing and shadows, both logos, and four live components (Pill, SearchField, MatchLine, RecipeCard) that an agent can build new pages from.</p></li>
+    </ol>
+
+    <div class="ds-facts">
+      <div class="ds-fact"><b>12</b><span>colour primitives, read from the live stylesheet</span></div>
+      <div class="ds-fact"><b>17</b><span>role variables, each pointing to a primitive</span></div>
+      <div class="ds-fact"><b>9</b><span>text styles; nothing set under 14px</span></div>
+      <div class="ds-fact"><b>4.3:1</b><span>the one text pair under AA, flagged</span></div>
+    </div>
+
+    <div class="ds-grid">
+      <div class="screen-card wide">
+        <button type="button" class="gallery-item artifact-frame" data-src="pantryhand-img/ph-ds-colour.jpg">
+          <img src="pantryhand-img/ph-ds-colour.jpg" alt="Colour by role board: twelve kitchen colour swatches with hex values, and seventeen role variables such as surface-page, action-fill and match-need pointing at them" loading="lazy">
+        </button>
+        <span class="screen-tag">FIGMA &middot; 02 COLOUR</span>
+        <h5>Eleven kitchen colours, seventeen jobs</h5>
+        <p>Primitives are named the way the CSS names them, after the kitchen. Roles are named after what the component does with them, so a designer picks <em>action-fill</em>, not a hex.</p>
+      </div>
+      <div class="screen-card">
+        <button type="button" class="gallery-item artifact-frame" data-src="pantryhand-img/ph-ds-contrast.jpg">
+          <img src="pantryhand-img/ph-ds-contrast.jpg" alt="Contrast board: ten text pairs with their WCAG ratios, from ink on card at 15.1 to 1 down to white on tomato at 4.3 to 1, marked large text only" loading="lazy">
+        </button>
+        <span class="screen-tag">FIGMA &middot; 03 CONTRAST</span>
+        <h5>Every text pair, measured</h5>
+        <p>Nine pairs pass. White on the tomato button measures 4.3:1, just under AA for 18px semibold text, and the board says so rather than rounding it up.</p>
+      </div>
+      <div class="screen-card">
+        <button type="button" class="gallery-item artifact-frame" data-src="pantryhand-img/ph-ds-type.jpg">
+          <img src="pantryhand-img/ph-ds-type.jpg" alt="Type board: four display styles in Iowan Old Style from 63px to 24px and five sans styles from 19px down to the 14px label" loading="lazy">
+        </button>
+        <span class="screen-tag">FIGMA &middot; 04 TYPE</span>
+        <h5>Serif for the food, sans for the work</h5>
+        <p>Dish names, headlines and the big numbers that decide tonight (50 min) use the display serif; controls, labels and body use the system sans.</p>
+      </div>
+      <div class="screen-card">
+        <button type="button" class="gallery-item artifact-frame" data-src="pantryhand-img/ph-ds-components.jpg">
+          <img src="pantryhand-img/ph-ds-components.jpg" alt="Shape and components board: four corner radii, four warm shadows, solid and outline pills with a saffron focus ring, chips, the search field, a form field, the match line and the time badge" loading="lazy">
+        </button>
+        <span class="screen-tag">FIGMA &middot; 05 PARTS</span>
+        <h5>Soft corners, warm shadows, one filled pill</h5>
+        <p>Every action is a pill, with one solid per view. The saffron focus ring is the only use of saffron in the interface.</p>
+      </div>
+      <div class="screen-card">
+        <button type="button" class="gallery-item artifact-frame" data-src="pantryhand-img/ph-ds-card.jpg">
+          <img src="pantryhand-img/ph-ds-card.jpg" alt="Recipe card board: two result cards with photo tones, time badges, cuisine labels and dish names, one reading Need 2 chickpea, butter and one You have everything, with five anatomy notes" loading="lazy">
+        </button>
+        <span class="screen-tag">FIGMA &middot; 06 RESULT CARD</span>
+        <h5>The component the product turns on</h5>
+        <p>A dish, its time, and what is left to buy. The match line sits outside the card, so it reads as the answer rather than as part of the listing.</p>
+      </div>
+      <div class="screen-card wide">
+        <button type="button" class="gallery-item artifact-frame" data-src="pantryhand-img/ph-ds-claude.jpg">
+          <img src="pantryhand-img/ph-ds-claude.jpg" alt="The Pantry Hand system in Claude Design: a cover with the name in serif beside tomato, ink, basil and saffron blocks, then live Pill, SearchField, MatchLine and RecipeCard components" loading="lazy">
+        </button>
+        <span class="screen-tag">CLAUDE DESIGN</span>
+        <h5>Imported from the Figma tokens, with live parts</h5>
+        <p>The same variables drive four React components in Claude Design, so a new page drafted there uses the real pills, search field and result card rather than a lookalike.</p>
+      </div>
+    </div>
+
+    <div class="ds-notes">
+      <div class="ds-note"><span class="screen-tag">WHAT THE AUDIT FOUND</span><h5>The button label is just under AA</h5><p>White on tomato is 4.3:1 for the 18px semibold button text; AA asks for 4.5:1. The hover colour, tomato-deep, passes at 5.9:1, so the fix is one token. It is flagged in Figma and in Claude Design rather than quietly changed.</p></div>
+      <div class="ds-note"><span class="screen-tag">HANDED OVER</span><h5>A Figma kit and a Claude Design system</h5><p>A Figma kit of variables, six named boards and the logos, regenerated by one script whenever the CSS changes, and the same system in Claude Design with its README, tokens and four live components.</p></div>
+    </div>
+  </div>
+
   <div class="proj-nav">
     <a href="irc.html" class="proj-nav-link prev">← IRC Sales Solutions</a>
     <a href="../index.html#work" class="proj-nav-link all">All work</a>
