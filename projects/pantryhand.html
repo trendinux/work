@@ -999,34 +999,34 @@ footer{padding:48px 64px 64px;border-top:1px solid var(--line);display:flex;just
 
     <ol class="ds-steps">
       <li><h5>Read it from the code</h5><p>The kitchen colours (oat, flour, ink, tomato, basil, saffron and the rest), the 18px root, the display serif and the radius, shadow and type sizes the components use most all come from the site's own CSS, counted rather than guessed.</p></li>
-      <li><h5>Name colours by job</h5><p>Seventeen role variables point at the primitives: surface, text, action, focus and the two match colours. Tomato is the one filled action; basil and tomato-deep mean only &ldquo;you have it&rdquo; and &ldquo;you need it&rdquo;.</p></li>
+      <li><h5>Name colours by job</h5><p>Eighteen role variables point at the primitives: surface, text, action, focus, the two match colours and the stamps. Tomato is the one filled action; basil and tomato-deep mean only &ldquo;you have it&rdquo; and &ldquo;you need it&rdquo;.</p></li>
       <li><h5>Export a Figma file kit</h5><p>W3C design-token files for Figma's variable import, six SVG boards that land as named, editable layers, the logo and crest, and 2x reference renders to check the import against.</p></li>
-      <li><h5>Import into Claude Design</h5><p>The same token files became a Claude Design system: 25 colour tokens, nine text styles, radii, spacing and shadows, both logos, and four live components (Pill, SearchField, MatchLine, RecipeCard) that an agent can build new pages from.</p></li>
+      <li><h5>Import into Claude Design</h5><p>The same token files became a Claude Design system: 27 colour tokens, nine text styles, radii, spacing and shadows, both logos, and four live components (Pill, SearchField, MatchLine, RecipeCard) that an agent can build new pages from.</p></li>
     </ol>
 
     <div class="ds-facts">
-      <div class="ds-fact"><b>13</b><span>colour primitives, read from the live stylesheet</span></div>
-      <div class="ds-fact"><b>17</b><span>role variables, each pointing to a primitive</span></div>
+      <div class="ds-fact"><b>14</b><span>colour primitives, read from the live stylesheet</span></div>
+      <div class="ds-fact"><b>18</b><span>role variables, each pointing to a primitive</span></div>
       <div class="ds-fact"><b>9</b><span>text styles; nothing set under 14px</span></div>
-      <div class="ds-fact"><b>4.64:1</b><span>button labels, up from 4.3:1 after the audit</span></div>
+      <div class="ds-fact"><b>2</b><span>contrast failures found and fixed: buttons and stamps</span></div>
     </div>
 
     <div class="ds-grid">
       <div class="screen-card wide">
         <button type="button" class="gallery-item artifact-frame" data-src="pantryhand-img/ph-ds-colour.jpg">
-          <img src="pantryhand-img/ph-ds-colour.jpg" alt="Colour by role board: thirteen colour swatches with hex values, and seventeen role variables such as surface-page, action-fill and match-need pointing at them" loading="lazy">
+          <img src="pantryhand-img/ph-ds-colour.jpg" alt="Colour by role board: fourteen colour swatches with hex values, and eighteen role variables such as surface-page, action-fill and match-need pointing at them" loading="lazy">
         </button>
         <span class="screen-tag">FIGMA &middot; 02 COLOUR</span>
-        <h5>Kitchen colours, seventeen jobs</h5>
+        <h5>Kitchen colours, eighteen jobs</h5>
         <p>Primitives are named the way the CSS names them, after the kitchen. Roles are named after what the component does with them, so a designer picks <em>action-fill</em>, not a hex.</p>
       </div>
       <div class="screen-card">
         <button type="button" class="gallery-item artifact-frame" data-src="pantryhand-img/ph-ds-contrast.jpg">
-          <img src="pantryhand-img/ph-ds-contrast.jpg" alt="Contrast board: ten text pairs with their WCAG ratios, from ink on card at 15.1 to 1; white on the tomato-action button at 4.6 to 1 passes, while white on the brand tomato at 4.3 to 1 is marked large text only" loading="lazy">
+          <img src="pantryhand-img/ph-ds-contrast.jpg" alt="Contrast board: twelve text pairs with their WCAG ratios, from ink on card at 15.1 to 1; white on tomato-action and on crust-deep at 4.6 to 1 pass, while white on the brand tomato at 4.3 to 1 is marked large text only" loading="lazy">
         </button>
         <span class="screen-tag">FIGMA &middot; 03 CONTRAST</span>
         <h5>Every text pair, measured</h5>
-        <p>The board caught the one failing pair: white on the brand tomato is 4.3:1, under AA for 18px semibold button text. Buttons now use <em>tomato-action</em>, a step darker, at 4.64:1; the brand tomato stays for headlines and graphics.</p>
+        <p>The board caught two failing places: button labels and passport stamps put white text on the brand tomato (4.3:1) and crust (4.46:1). They now use <em>tomato-action</em> (4.64:1) and <em>crust-deep</em> (4.61:1), each a step darker; the brand colours stay for headlines, photo tones and graphics.</p>
       </div>
       <div class="screen-card">
         <button type="button" class="gallery-item artifact-frame" data-src="pantryhand-img/ph-ds-type.jpg">
@@ -1063,7 +1063,7 @@ footer{padding:48px 64px 64px;border-top:1px solid var(--line);display:flex;just
     </div>
 
     <div class="ds-notes">
-      <div class="ds-note"><span class="screen-tag">WHAT THE AUDIT FOUND</span><h5>A button label just under AA, then fixed</h5><p>White on tomato measured 4.3:1 for the 18px semibold button text; AA asks for 4.5:1. The fix was one new token, <em>tomato-action</em> (#d24126), on every filled button: 4.64:1, checked on the live site, with a test that fails if it slips. The brand tomato is unchanged everywhere else, and Figma and Claude Design were updated to match.</p></div>
+      <div class="ds-note"><span class="screen-tag">WHAT THE AUDIT FOUND</span><h5>Two contrast failures, both fixed</h5><p>Button labels were white on tomato at 4.3:1; AA asks for 4.5:1. Kitchen Passport stamps put small white text on tomato and crust, faded to 80%, as low as 3.3:1. Two new tokens fixed both: <em>tomato-action</em> (#d24126, 4.64:1) and <em>crust-deep</em> (#a56639, 4.61:1), with stamp text at full strength. Both were checked on the live site, a test reads every pair from the code, and Figma and Claude Design were updated to match.</p></div>
       <div class="ds-note"><span class="screen-tag">HANDED OVER</span><h5>A Figma kit and a Claude Design system</h5><p>A Figma kit of variables, six named boards and the logos, regenerated by one script whenever the CSS changes, and the same system in Claude Design with its README, tokens and four live components.</p></div>
     </div>
   </div>
